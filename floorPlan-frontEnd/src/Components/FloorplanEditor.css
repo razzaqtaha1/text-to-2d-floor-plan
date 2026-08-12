@@ -1,0 +1,109 @@
+/* ==========================================================================
+   FLOORPLAN EDITOR STYLESHEET
+   Architecture: Flexbox-driven, fluid layout with strict overflow control.
+   ========================================================================== */
+
+/* * MAIN WRAPPER 
+ * Acts as the absolute container for the entire editor. 
+ * 'flex-direction: column' allows us to stack top-bars and workspaces cleanly.
+ * 'overflow: hidden' prevents the dreaded "double scrollbar" issue on desktop.
+ */
+.editor-wrapper { 
+  display: flex; 
+  flex-direction: column; 
+  width: 100%; 
+  height: 100%; 
+  overflow: hidden; 
+  font-family: 'Poppins', sans-serif; 
+  background-color: #ffffff; 
+}
+
+/* * WORKSPACE CONTAINER
+ * The horizontal row holding the Left Panel, Canvas, and Right Panel.
+ * 'flex: 1' forces it to dynamically stretch and fill all remaining vertical space.
+ * 'gap: 0' ensures a seamless edge-to-edge CAD-style interface.
+ */
+.editor-workspace { 
+  display: flex; 
+  flex-direction: row; 
+  flex: 1; 
+  height: 0; /* Required for deep nested flex-children to calculate height correctly */
+  overflow: hidden; 
+  width: 100%; 
+  gap: 0; 
+}
+
+/* * SIDE PANELS (Left & Right)
+ * Fixed-width containers for tools and settings.
+ * 'flex-shrink: 0' guarantees these panels will never get squished, even on small screens.
+ * 'overflow-y: auto' gives the panels their own independent scrollbars if content gets long.
+ */
+.editor-panel { 
+  width: 220px; 
+  height: 100%; 
+  background: white; 
+  padding: 10px; 
+  overflow-y: auto; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+  flex-shrink: 0; 
+  z-index: 5; /* Ensures UI dropshadows/borders sit ABOVE the canvas */
+  border-right: 2px solid #1e293b; 
+}
+
+/* Specific override for the right-side properties panel */
+.editor-panel-right { 
+  width: 180px; 
+  border-left: 2px solid #1e293b; 
+  border-right: none;
+}
+
+/* * THE INFINITE CANVAS
+ * The central mathematical drawing area. 
+ * 'flex: 1' makes it a "greedy" element, consuming all space left over by the side panels.
+ * 'position: relative' establishes the absolute coordinate system for the Konva.js stage.
+ */
+.editor-canvas-area { 
+  flex: 1; 
+  height: 100%; 
+  position: relative; 
+  overflow: hidden; 
+  background-color: #ffffff; 
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (Media Queries)
+   Transforms the horizontal CAD layout into a vertical scrolling mobile app.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Switch from horizontal Row to vertical Column */
+  .editor-workspace { 
+    flex-direction: column; 
+    height: auto; 
+    overflow-y: auto; 
+  }
+  
+  /* Panels span 100% width and stack underneath the canvas */
+  .editor-panel { 
+    width: 100%; 
+    height: auto; 
+    max-height: none; 
+    order: 2; /* Forces panels to the bottom visually */
+    flex-shrink: 0; 
+    border-right: none;
+  }
+  
+  .editor-panel-right { 
+    order: 3; 
+    border-left: none; 
+  }
+  
+  /* Canvas sits at the top (order: 1) with a fixed touch-friendly height */
+  .editor-canvas-area { 
+    order: 1; 
+    flex-grow: 0; 
+    height: 350px; 
+    flex-shrink: 0; 
+  }
+}

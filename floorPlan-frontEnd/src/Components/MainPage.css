@@ -1,0 +1,220 @@
+/* RESET & GLOBAL APP LOCK */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body, #root, .App {
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  background-color: #f1f5f9;
+}
+
+/* --- MAIN PAGE LAYOUT CONTAINERS --- */
+.main-page-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #ffffff;
+}
+
+.main-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔥 GPU-ACCELERATED FLOATING SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0; 
+  width: 260px;
+  background-color: #1e3a8a; 
+  color: white;
+  z-index: 1000;
+  transform: translate3d(-100%, 0, 0); 
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  will-change: transform; 
+}
+
+.sidebar.open {
+  transform: translate3d(0, 0, 0); 
+  box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 12px;
+  right: -40px; 
+  width: 40px;
+  height: 40px;
+  background-color: #1e3a8a; 
+  color: white;
+  border: none;
+  outline: none; 
+  border-radius: 0 8px 8px 0; 
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 3px 0px 5px rgba(0,0,0,0.1);
+  transition: background-color 0.2s;
+}
+
+.toggle-btn:hover {
+  background-color: #172e6e;
+}
+
+.sidebar-content {
+  padding: 30px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sidebar-title {
+  text-align: center;
+  font-size: 1.6rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.chat-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.logout-wrapper {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+}
+
+.logout-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
+
+/* Smooth background dimming overlay without blur */
+.overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.4);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 🔥 FYP PRINT FIX: Hides UI elements when generating a PDF */
+@media print {
+  body * {
+    visibility: hidden; 
+  }
+  
+  #blueprint-container, #blueprint-container * {
+    visibility: visible; 
+  }
+  
+  #blueprint-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* The new, performance-friendly transition */
+.content-transition {
+  transition: opacity 0.18s ease-in-out, transform 0.18s ease-in-out;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+/* When we apply this class, it fades out smoothly */
+.content-transition.is-fading {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fade-in-mount {
+  animation: fadeInScale 0.3s ease-in-out forwards;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  will-change: opacity, transform;
+}
+
+.plan-surface {
+  opacity: 1;
+  position: relative;
+  transition: opacity 0.22s ease-out;
+}
+
+.plan-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  background: #f1f5f9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease-out;
+  will-change: opacity;
+}
+
+.plan-loading-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}

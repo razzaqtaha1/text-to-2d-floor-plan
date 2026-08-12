@@ -1,0 +1,108 @@
+/* ModelMenu.css */
+
+.model-menu-container {
+  position: relative;
+}
+
+/* --- Main Toggle Button --- */
+.model-menu-toggle {
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  font-weight: bold;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.model-menu-toggle.standard {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background-color: #f8fafc;
+  font-size: 13px;
+}
+
+.model-menu-toggle.compact {
+  padding: 6px 12px;
+  border-radius: 15px;
+  background-color: white;
+  font-size: 12px;
+}
+
+.model-menu-toggle:hover {
+  background-color: #e2e8f0;
+}
+
+/* --- Dropdown Container --- */
+.model-menu-dropdown {
+  position: absolute;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  z-index: 999;
+}
+
+.model-menu-dropdown.standard {
+  top: 45px;
+  border-radius: 10px;
+  width: 220px;
+}
+
+.model-menu-dropdown.compact {
+  top: 40px;
+  border-radius: 8px;
+  width: 160px;
+}
+
+/* --- Dropdown Options --- */
+.model-menu-option {
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #334155;
+  background-color: white;
+  font-weight: normal;
+  transition: background-color 0.15s ease;
+}
+
+.model-menu-option.standard {
+  padding: 12px 15px;
+  font-size: 13px;
+}
+
+.model-menu-option.compact {
+  padding: 10px;
+  font-size: 11px;
+}
+
+/* Active State for selected model */
+.model-menu-option.active {
+  background-color: #f1f5f9;
+  font-weight: bold;
+}
+
+.model-menu-option:hover:not(.active) {
+  background-color: #f8fafc;
+}
+
+/* Divider for the second item */
+.option-divider {
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Disabled state (killswitch active) */
+.model-menu-option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.model-menu-option.disabled:hover {
+  background-color: white;
+}

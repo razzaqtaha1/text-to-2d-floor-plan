@@ -1,0 +1,40 @@
+# =========================
+# SECRETS (CRITICAL)
+# =========================
+.env
+.env.*
+*.pem
+secrets.json
+
+# =========================
+# VIRTUAL ENVIRONMENTS
+# =========================
+venv/
+env/
+.venv/
+Pipfile.lock
+
+# =========================
+# PYTHON CACHE (Keep repo clean)
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# =========================
+# TESTING & COVERAGE
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# IDE & OS FILES
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+Model_Hina files deployed on MODAL platform/resplan_lora/adapter/model.safetensors

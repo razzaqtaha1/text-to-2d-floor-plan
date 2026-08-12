@@ -1,0 +1,34 @@
+/* Force the page to allow scrolling no matter what */
+html, body, #root, .App {
+  min-height: 100vh !important;
+  overflow-y: auto !important; /* This forces the vertical scrollbar on */
+  overflow-x: hidden; /* Keeps the page from scrolling left/right */
+  margin: 0;
+  padding: 0;
+}
+
+
+/* --- Loading Spinner Styles --- */
+.loading-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc; /* Matches your light app theme */
+}
+
+.spinner {
+  height: 60px;
+  width: 60px;
+  border: 6px solid #e2e8f0; /* Light gray track */
+  border-top-color: #3b82f6; /* Blue spinning tip */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

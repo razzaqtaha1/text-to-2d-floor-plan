@@ -1,0 +1,125 @@
+/* TopBar.css */
+
+.topbar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  padding: 12px 20px 12px 60px;
+  border-bottom: 1px solid #e2e8f0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.topbar-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  background-color: #f8fafc;
+  border-radius: 30px;
+  padding: 6px 12px;
+  gap: 10px;
+  border: 1px solid #cbd5e1;
+}
+
+.topbar-input-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-suggestion {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 1;
+  font-family: "Poppins", sans-serif;
+}
+
+.bottom-bar-input {
+  width: 100%;
+  padding: 8px 15px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #334155;
+  z-index: 2;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bottom-bar-input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  background-color: #cbd5e1;
+  margin: 0 2px;
+}
+
+/* Base button styles (assuming you already have some in your main CSS, but adding specifics here) */
+.bottom-bar-btn {
+  border: none;
+  border-radius: 50%; /* Assuming circular buttons based on typical toolbars */
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Color variations */
+.btn-default {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.btn-primary {
+  background-color: #1e3a8a;
+  color: white;
+}
+
+.btn-success {
+  background-color: #10b981;
+  color: white;
+}
+
+/* Dynamic State Classes */
+.btn-listening {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.btn-active {
+  background-color: #1e3a8a;
+  color: white;
+}
+
+/* Optional: Add hover effects to make it feel premium */
+.bottom-bar-btn:hover {
+  filter: brightness(0.9);
+  transform: scale(1.05);
+}
